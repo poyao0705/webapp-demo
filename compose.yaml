@@ -1,0 +1,13 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: my-fastapi-app:${IMAGE_TAG:-local}
+
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+    environment:
+      PYTHONUNBUFFERED: "1"
